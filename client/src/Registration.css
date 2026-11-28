@@ -1,0 +1,264 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+
+.reg-page {
+    display: flex;
+    min-height: 100vh;
+    font-family: 'Poppins', sans-serif;
+    background: #fff;
+}
+
+/* ===== Left panel ===== */
+.reg-left {
+    width: 40%;
+    background: linear-gradient(160deg, #d63a63 0%, #a3285a 45%, #7e1c4b 100%);
+    color: #fff;
+    padding: 56px 64px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.reg-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.reg-logo-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.reg-left-text h1 {
+    font-size: 44px;
+    font-weight: 800;
+    line-height: 1.3;
+    margin-bottom: 20px;
+}
+
+.reg-left-text p {
+    font-size: 17px;
+    line-height: 1.6;
+    max-width: 440px;
+    opacity: 0.95;
+}
+
+.reg-quote {
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 14px;
+    padding: 22px 26px;
+}
+
+.reg-quote p {
+    font-size: 15px;
+    font-weight: 500;
+    margin-bottom: 10px;
+}
+
+.reg-quote span {
+    font-size: 13px;
+    opacity: 0.85;
+}
+
+/* ===== Right panel ===== */
+.reg-right {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 48px 24px;
+}
+
+.reg-form-box {
+    width: 100%;
+    max-width: 470px;
+}
+
+.reg-back {
+    display: inline-block;
+    color: #6b5560;
+    font-size: 14px;
+    text-decoration: none;
+    margin-bottom: 18px;
+}
+
+.reg-back:hover {
+    color: #b02c5c;
+}
+
+.reg-form-box h2 {
+    font-size: 34px;
+    font-weight: 800;
+    color: #2a1820;
+    line-height: 1.4;
+    margin-bottom: 12px;
+}
+
+.reg-subtitle {
+    color: #7a6670;
+    font-size: 15px;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+/* ===== Fields ===== */
+.reg-row {
+    display: flex;
+    gap: 18px;
+}
+
+.reg-row .reg-field {
+    flex: 1;
+}
+
+.reg-field {
+    margin-bottom: 18px;
+}
+
+.reg-field > label {
+    display: block;
+    font-size: 15px;
+    font-weight: 500;
+    color: #2a1820;
+    margin-bottom: 8px;
+}
+
+.reg-field input[type='text'],
+.reg-field input[type='email'],
+.reg-field input[type='password'],
+.reg-field input[type='date'],
+.reg-field select {
+    width: 100%;
+    height: 52px;
+    padding: 0 16px;
+    border: 1.5px solid #f0cdd8;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 15px;
+    color: #2a1820;
+    background: #fff;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.reg-field input::placeholder {
+    color: #8d7b84;
+}
+
+.reg-field input:focus,
+.reg-field select:focus {
+    border-color: #b02c5c;
+    box-shadow: 0 0 0 3px rgba(176, 44, 92, 0.12);
+}
+
+.reg-field select {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%232a1820' stroke-width='2.5'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 16px center;
+    cursor: pointer;
+}
+
+/* ===== Radio buttons ===== */
+.reg-radios {
+    display: flex;
+    gap: 26px;
+    flex-wrap: wrap;
+}
+
+.reg-radio {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 15px;
+    color: #2a1820;
+    cursor: pointer;
+}
+
+.reg-radio input {
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    border: 1.5px solid #e3c3cf;
+    border-radius: 50%;
+    cursor: pointer;
+    display: grid;
+    place-content: center;
+    margin: 0;
+}
+
+.reg-radio input:checked {
+    background: #b02c5c;
+    border-color: #b02c5c;
+}
+
+.reg-radio input:checked::after {
+    content: '';
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #fff;
+}
+
+/* ===== Button & footer ===== */
+.reg-btn {
+    width: 100%;
+    height: 52px;
+    border: none;
+    border-radius: 8px;
+    background: #b02c5c;
+    color: #fff;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 6px;
+    transition: background 0.2s;
+}
+
+.reg-btn:hover {
+    background: #962350;
+}
+
+.reg-btn:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+.reg-login {
+    text-align: center;
+    color: #7a6670;
+    font-size: 15px;
+    margin-top: 18px;
+}
+
+.reg-login a {
+    color: #b02c5c;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.reg-error {
+    color: #d32f2f;
+    font-size: 13px;
+    margin: 6px 0 0;
+}
+
+/* ===== Small screens: hide the pink panel ===== */
+@media (max-width: 900px) {
+    .reg-left {
+        display: none;
+    }
+
+    .reg-row {
+        flex-direction: column;
+        gap: 0;
+    }
+}

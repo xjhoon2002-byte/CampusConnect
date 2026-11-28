@@ -1,0 +1,383 @@
+.cc-home {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  font-family: 'Poppins', system-ui, 'Segoe UI', Roboto, sans-serif;
+  color: #2a1820;
+  background: #fff;
+}
+
+/* ===== Hero ===== */
+.cc-hero {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 28px clamp(20px, 6vw, 88px) 72px;
+  color: #fff;
+  background: linear-gradient(150deg, #d63a63 0%, #a3285a 48%, #7e1c4b 100%);
+}
+
+.cc-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.cc-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #fff;
+  text-decoration: none;
+}
+
+.cc-logo:hover {
+  color: #fff;
+}
+
+.cc-logo-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.2);
+  font-size: 1.05rem;
+}
+
+.cc-nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.cc-nav-link {
+  white-space: nowrap;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #fff;
+  text-decoration: none;
+}
+
+.cc-nav-link:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+
+.cc-nav-user {
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+/* ===== Buttons ===== */
+.cc-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 20px;
+  border: 1.5px solid transparent;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.cc-btn-large {
+  min-height: 52px;
+  padding: 0 26px;
+  font-size: 1rem;
+}
+
+.cc-btn-white {
+  background: #fff;
+  color: #962350;
+}
+
+.cc-btn-white:hover {
+  background: #fdeaf1;
+  color: #7e1c4b;
+}
+
+.cc-btn-outline {
+  border-color: rgba(255, 255, 255, 0.75);
+  background: transparent;
+  color: #fff;
+}
+
+.cc-btn-outline:hover {
+  background: rgba(255, 255, 255, 0.16);
+  color: #fff;
+}
+
+.cc-home a:focus-visible,
+.cc-home button:focus-visible {
+  outline: 3px solid #ffd3e2;
+  outline-offset: 2px;
+}
+
+/* ===== Hero content ===== */
+.cc-hero-body {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(40px, 6vw, 96px);
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding-top: 56px;
+}
+
+.cc-hero-text h1 {
+  max-width: 13em;
+  margin: 0 0 20px;
+  font-size: clamp(2.5rem, 5vw, 4.25rem);
+  font-weight: 800;
+  line-height: 1.12;
+}
+
+.cc-hero-text p {
+  max-width: 30em;
+  margin: 0;
+  font-size: 1.1rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.cc-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 32px;
+}
+
+/* ===== Week planner ===== */
+.cc-week {
+  padding: 28px;
+  border-radius: 18px;
+  background: #fff;
+  color: #2a1820;
+  box-shadow: 0 24px 60px rgba(66, 10, 38, 0.35);
+}
+
+.cc-week h2 {
+  margin: 0 0 18px;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.cc-days {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.cc-day {
+  min-height: 48px;
+  border: 1.5px solid #f0cdd8;
+  border-radius: 8px;
+  background: #fff;
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: #6b5560;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.cc-day:hover {
+  border-color: #b02c5c;
+  color: #b02c5c;
+}
+
+.cc-day.active {
+  border-color: #b02c5c;
+  background: #b02c5c;
+  color: #fff;
+}
+
+.cc-home .cc-day:focus-visible {
+  outline-color: #7e1c4b;
+}
+
+.cc-events {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cc-event {
+  padding: 18px 0;
+  border-bottom: 1px solid #f6dfe7;
+}
+
+.cc-event:last-child {
+  padding-bottom: 2px;
+  border-bottom: none;
+}
+
+.cc-event-type {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #b02c5c;
+}
+
+.cc-event h3 {
+  margin: 2px 0 8px;
+  font-size: 1.08rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.cc-event p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  margin: 0;
+  font-size: 0.86rem;
+  color: #6b5560;
+}
+
+.cc-event p span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* ===== Steps ===== */
+.cc-steps {
+  padding: 72px max(clamp(20px, 6vw, 88px), calc((100% - 1280px) / 2));
+}
+
+.cc-steps h2 {
+  margin: 0 0 36px;
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  font-weight: 800;
+}
+
+.cc-steps ol {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.cc-steps li {
+  counter-increment: step;
+}
+
+.cc-steps li::before {
+  content: counter(step);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin-bottom: 16px;
+  border-radius: 50%;
+  background: #fdeaf1;
+  font-weight: 700;
+  color: #b02c5c;
+}
+
+.cc-steps h3 {
+  margin: 0 0 6px;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.cc-steps p {
+  max-width: 28em;
+  margin: 0;
+  line-height: 1.6;
+  color: #6b5560;
+}
+
+/* ===== Footer ===== */
+.cc-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 24px;
+  padding: 24px clamp(20px, 6vw, 88px);
+  border-top: 1px solid #f6dfe7;
+  font-size: 0.88rem;
+  color: #6b5560;
+}
+
+.cc-footer-brand {
+  font-weight: 700;
+  color: #962350;
+}
+
+/* ===== Small screens ===== */
+@media (max-width: 900px) {
+  .cc-hero {
+    padding-bottom: 48px;
+  }
+
+  .cc-hero-body {
+    grid-template-columns: minmax(0, 1fr);
+    padding-top: 40px;
+  }
+
+  .cc-steps {
+    padding-top: 52px;
+    padding-bottom: 52px;
+  }
+
+  .cc-steps ol {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+}
+
+@media (max-width: 520px) {
+  .cc-logo {
+    font-size: 1.05rem;
+  }
+
+  .cc-nav-actions {
+    gap: 12px;
+  }
+
+  .cc-nav-user {
+    display: none;
+  }
+
+  /* The hero already shows this button on phones. */
+  .cc-nav .cc-btn-white {
+    display: none;
+  }
+
+  .cc-week {
+    padding: 20px 16px;
+  }
+
+  .cc-days {
+    gap: 5px;
+  }
+
+  .cc-hero-actions .cc-btn {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cc-btn,
+  .cc-day {
+    transition: none;
+  }
+}
