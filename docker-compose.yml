@@ -1,0 +1,36 @@
+# Runs the whole CampusConnect app: MongoDB + API + React client.
+# From a clean checkout:   docker compose up --build
+# Then (first time only):  docker compose run --rm server npm run seed
+# Open http://localhost:8080
+services:
+  mongo:
+    image: mongo:7
+    restart: unless-stopped
+    volumes:
+      - mongo-data:/data/db
+
+  server:
+    build: ./server
+    restart: unless-stopped
+    depends_on:
+      - mongo
+    environment:
+      PORT: 5050
+      MONGO_URI: mongodb://mongo:27017/campusconnect
+      JWT_SECRET: ${JWT_SECRET:-change-this-secret-before-deploying}
+      ADMIN_NAME: ${ADMIN_NAME:-Campus Admin}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@utas.edu.om}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-Admin@12345}
+    ports:
+      - "5050:5050"
+
+  client:
+    build: ./client
+    restart: unless-stopped
+    depends_on:
+      - server
+    ports:
+      - "8080:80"
+
+volumes:
+  mongo-data:
