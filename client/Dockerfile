@@ -1,6 +1,4 @@
-# CampusConnect client (React + Vite), served by nginx
-
-# Stage 1: build the React app
+# ---- Stage 1: build the Vite app ----
 FROM node:22-alpine AS build
 WORKDIR /app
 COPY package*.json ./
@@ -8,8 +6,9 @@ RUN npm ci
 COPY . .
 RUN npm run build
 
-# Stage 2: serve the built files and forward /api to the API container
+# ---- Stage 2: serve with nginx ----
 FROM nginx:alpine
 COPY nginx.conf /etc/nginx/conf.d/default.conf
 COPY --from=build /app/dist /usr/share/nginx/html
 EXPOSE 80
+CMD ["nginx", "-g", "daemon off;"]

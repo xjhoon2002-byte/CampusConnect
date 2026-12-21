@@ -446,16 +446,13 @@
   margin-bottom: 20px;
 }
 
-/* Put your banner image in /public/banner.jpg â€“ gradient shows if missing */
+/* Gradient banner used by the composer. */
 .share-banner {
   height: 90px;
   display: flex;
   align-items: flex-end;
   padding: 12px 18px;
-  background:
-    linear-gradient(135deg, rgba(102, 126, 234, 0.55), rgba(118, 75, 162, 0.55)),
-    url("/banner.jpg") center / cover no-repeat,
-    var(--main-gradient);
+  background: var(--main-gradient);
 }
 
 .share-banner-title {

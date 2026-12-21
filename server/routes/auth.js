@@ -1,11 +1,24 @@
 import { Router } from 'express';
 import bcrypt from 'bcryptjs';
 import User from '../models/User.js';
+import { createToken } from '../middleware/auth.js';
 
 const router = Router();
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const STUDENT_EMAIL_PATTERN = /@(utas\.edu\.om|gmail\.com)$/i;
+const STUDENT_ID_PATTERN = /^[A-Za-z0-9]{6,10}$/;
 const SALT_ROUNDS = 10;
+
+export const DEPARTMENTS = [
+  'Fashion Design',
+  'IT',
+  'Engineering',
+  'Pharmacy',
+  'Photography',
+  'Business',
+  'Applied Science',
+];
 
 const text = (value) => (typeof value === 'string' ? value.trim() : '');
 
@@ -16,24 +29,48 @@ const publicUser = (user) => ({
   email: user.email,
   role: user.role,
   studentId: user.studentId,
-  major: user.major,
+  department: user.department,
   year: user.year,
 });
 
-const validateRegistration = ({ uname, studentId, email, password, dob, major, year }) => {
-  if (!text(uname)) return 'Full name is required';
-  if (!text(studentId)) return 'Student ID is required';
-  if (!EMAIL_PATTERN.test(text(email))) return 'Enter a valid email';
+const ageOn = (birthDate, today = new Date()) => {
+  let age = today.getFullYear() - birthDate.getFullYear();
+  const month = today.getMonth() - birthDate.getMonth();
+  if (month < 0 || (month === 0 && today.getDate() < birthDate.getDate())) age -= 1;
+  return age;
+};
+
+const validateRegistration = ({ uname, studentId, email, password, dob, department, year }) => {
+  const name = text(uname);
+  if (name.length < 3) return 'Full name must be at least 3 characters';
+  if (name.length > 60) return 'Full name must be 60 characters or fewer';
+
+  if (!STUDENT_ID_PATTERN.test(text(studentId))) {
+    return 'Student ID must be 6 to 10 letters or numbers';
+  }
+
+  const cleanEmail = text(email).toLowerCase();
+  if (!EMAIL_PATTERN.test(cleanEmail)) return 'Enter a valid email';
+  if (!STUDENT_EMAIL_PATTERN.test(cleanEmail)) {
+    return 'Use your UTAS (@utas.edu.om) or Gmail (@gmail.com) email';
+  }
+
   if (typeof password !== 'string' || password.length < 8) {
     return 'Password must be at least 8 characters';
   }
   if (Buffer.byteLength(password) > 72) return 'Password must be 72 characters or fewer';
+  if (!/[A-Za-z]/.test(password) || !/\d/.test(password)) {
+    return 'Password must include at least one letter and one number';
+  }
 
   const birthDate = new Date(text(dob));
-  if (Number.isNaN(birthDate.getTime()) || birthDate >= new Date()) {
-    return 'Enter a valid date of birth';
-  }
-  if (!text(major)) return 'Major is required';
+  if (!text(dob) || Number.isNaN(birthDate.getTime())) return 'Enter a valid date of birth';
+
+  const age = ageOn(birthDate);
+  if (age < 16) return 'Students must be at least 16 years old';
+  if (age > 100) return 'Enter a valid date of birth';
+
+  if (!DEPARTMENTS.includes(text(department))) return 'Select a valid department';
   if (![1, 2, 3, 4].includes(Number(year))) return 'Select your year of study';
   return null;
 };
@@ -60,7 +97,7 @@ router.post('/register', async (req, res) => {
       email,
       password: await bcrypt.hash(body.password, SALT_ROUNDS),
       dob: new Date(text(body.dob)),
-      major: text(body.major),
+      department: text(body.department),
       year: Number(body.year),
       role: 'student', // Admin accounts cannot be created from the public form.
     });
@@ -90,12 +127,23 @@ router.post('/login', async (req, res) => {
   const user = await User.findOne({ email: text(email).toLowerCase() });
   const passwordMatches = user ? await bcrypt.compare(password, user.password) : false;
 
-  // One message for every failure, so the form never reveals which emails are registered.
-  if (!user || !passwordMatches || user.role !== role) {
-    return res.status(401).json({ message: 'Incorrect email, password, or role' });
+  // Keep the email/password failure generic so the form never reveals which emails are registered.
+  if (!user || !passwordMatches) {
+    return res.status(401).json({ message: 'Incorrect email or password' });
   }
 
-  return res.json({ message: 'Logged in', user: publicUser(user) });
+  // Only reached with the correct password, so naming the account role is safe and helpful.
+  if (user.role !== role) {
+    return res.status(403).json({
+      message: `This account is registered as ${user.role}. Select the ${user.role} role and try again.`,
+    });
+  }
+
+  return res.json({
+    message: 'Logged in',
+    user: publicUser(user),
+    token: createToken(user),
+  });
 });
 
 export default router;

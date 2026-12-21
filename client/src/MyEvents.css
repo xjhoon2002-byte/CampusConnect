@@ -1,0 +1,278 @@
+/* =========================================================
+   My Events
+   ========================================================= */
+.myevents-main {
+  padding-top: 26px;
+}
+
+.myevents-title {
+  margin: 0 0 4px;
+  font-size: clamp(1.4rem, 2.6vw, 1.7rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #2a1820;
+}
+
+.myevents-subtitle {
+  margin: 0 0 20px;
+  font-size: 0.78rem;
+  color: #7a6670;
+}
+
+.myevents-banner {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 11px 16px;
+  margin-bottom: 18px;
+  border: 1px solid #c9e9d5;
+  border-radius: 9px;
+  background: #eef9f1;
+  font-size: 0.74rem;
+  color: #226b3a;
+}
+
+.myevents-banner svg {
+  flex-shrink: 0;
+  font-size: 0.8rem;
+}
+
+.myevents-banner.waitlist {
+  border-color: #f3d9a8;
+  background: #fff8e8;
+  color: #8a5b00;
+}
+
+.myevents-banner.neutral {
+  border-color: #f0d7e2;
+  background: #fff;
+  color: #4b3942;
+}
+
+.myevents-banner.error {
+  border-color: #f2c2c0;
+  background: #fdf0ef;
+  color: #b3261e;
+}
+
+.myevents-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.myevents-stat {
+  padding: 15px 18px;
+  background: #fff;
+  border: 1px solid #f7e1ea;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px rgba(74, 20, 43, 0.04);
+}
+
+.myevents-stat strong {
+  display: block;
+  margin-bottom: 2px;
+  font-size: 1.55rem;
+  font-weight: 700;
+  line-height: 1.1;
+  color: #c2185b;
+}
+
+.myevents-stat span {
+  font-size: 0.66rem;
+  color: #7a6670;
+}
+
+.myevents-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.myevents-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 18px;
+  background: #fff;
+  border: 1px solid #f7e1ea;
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(74, 20, 43, 0.03);
+}
+
+.myevents-date {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  border: 1px solid #f3dbe5;
+  border-radius: 8px;
+  background: #fff7fa;
+}
+
+.myevents-date strong {
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1;
+  color: #c2185b;
+}
+
+.myevents-date span {
+  margin-top: 3px;
+  font-size: 0.53rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: #c2185b;
+}
+
+.myevents-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.myevents-info h2 {
+  margin: 0 0 4px;
+  overflow: hidden;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: #2a1820;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.myevents-info p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 14px;
+  margin: 0;
+  font-size: 0.62rem;
+  color: #7a6670;
+}
+
+.myevents-info p span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.myevents-info svg {
+  font-size: 0.6rem;
+  color: #a48e99;
+}
+
+.myevents-mode {
+  flex: 0 0 auto;
+  font-size: 0.62rem;
+  color: #7a6670;
+}
+
+.myevents-status {
+  flex: 0 0 auto;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 0.58rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.myevents-status.confirmed {
+  background: #e8f7ee;
+  color: #1e7a46;
+}
+
+.myevents-status.waitlist {
+  background: #fff3d6;
+  color: #9a6400;
+}
+
+.myevents-view {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  height: 30px;
+  padding: 0 14px;
+  border: 1px solid #e5a7c0;
+  border-radius: 7px;
+  font-size: 0.66rem;
+  font-weight: 600;
+  color: #c2185b;
+  text-decoration: none;
+  transition: background 0.15s;
+}
+
+.myevents-view:hover {
+  background: #fdeaf1;
+}
+
+.myevents-cancel {
+  flex: 0 0 auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: inherit;
+  font-size: 0.64rem;
+  color: #7a6670;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.myevents-cancel:hover {
+  color: #b3261e;
+}
+
+.myevents-cancel:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.myevents-skeleton {
+  height: 72px;
+  border-radius: 12px;
+  background: linear-gradient(90deg, #fbeef4 25%, #fdf6f9 37%, #fbeef4 63%);
+  background-size: 400% 100%;
+  animation: details-shimmer 1.3s infinite;
+}
+
+@media (max-width: 760px) {
+  .myevents-stats {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .myevents-row {
+    flex-wrap: wrap;
+  }
+
+  .myevents-info {
+    flex-basis: calc(100% - 62px);
+  }
+
+  .myevents-mode {
+    order: 4;
+    margin-left: 62px;
+  }
+}
+
+@media (max-width: 520px) {
+  .myevents-row {
+    gap: 12px;
+    padding: 12px;
+  }
+
+  .myevents-info h2 {
+    white-space: normal;
+  }
+
+  .myevents-view {
+    order: 5;
+    margin-left: 58px;
+  }
+
+  .myevents-cancel {
+    order: 6;
+  }
+}

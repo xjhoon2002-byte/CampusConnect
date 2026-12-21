@@ -1,11 +1,13 @@
 import { useEffect } from 'react';
 import {Alert, Button, Col, Container, FormGroup, Label, Row, Spinner} from 'reactstrap';
 import {Formik,Form,Field,ErrorMessage} from 'formik';
-import { LoginValidation } from '../Validations/LoginValidation';
-import { login,resetStatus } from '../Features/UserSlice';
+import { LoginValidation } from '../validations/LoginValidation';
+import { login,resetStatus } from '../features/UserSlice';
 import { useSelector,useDispatch } from 'react-redux';
 import { useNavigate, useLocation, Link, Navigate } from 'react-router-dom';
-import { FaRegCalendarAlt, FaArrowLeft } from 'react-icons/fa';
+import { FaArrowLeft } from 'react-icons/fa';
+import BrandMark from './BrandMark';
+import { homePathForRole } from '../utils/eventFormat';
 
 const roles=[
     {value:'student',label:'Student',letter:'S',desc:'Access your events, clubs, and saved seats.'},
@@ -29,11 +31,11 @@ const Login =()=>{
         const result=await dispatch(login(values));
         if(login.fulfilled.match(result)){
             resetForm();
-            navigate("/",{replace:true});
+            navigate(homePathForRole(result.payload.role),{replace:true});
         }
     }
 
-    if(user) return <Navigate to="/" replace/>;
+    if(user) return <Navigate to={homePathForRole(user.role)} replace/>;
 
     return(
         <div className='login-page'>
@@ -43,18 +45,13 @@ const Login =()=>{
                     {/* Left side : branding */}
                     <Col lg='5' className='login-hero d-none d-lg-flex'>
                         <div className='login-brand'>
-                            <span className='login-brand-icon'><FaRegCalendarAlt/></span>
+                            <span className='login-brand-icon'><BrandMark/></span>
                             <span>campusConnect</span>
                         </div>
 
                         <div className='login-hero-text'>
                             <h1>Your campus life, all<br/>in one place.</h1>
                             <p>Find events and save your seat — built by students, for students.</p>
-                        </div>
-
-                        <div className='login-testimonial'>
-                            <p className='login-quote'>"I found my study group and two clubs in my first week. Super easy to use!"</p>
-                            <p className='login-author'>Maryam · Computing, Year 2</p>
                         </div>
                     </Col>
 

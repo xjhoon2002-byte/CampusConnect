@@ -2,30 +2,23 @@ import { useEffect } from 'react';
 import { Formik, Form, Field, ErrorMessage } from 'formik';
 import { Alert } from 'reactstrap';
 import { useSelector, useDispatch } from 'react-redux';
-import { RegistrationValidation } from "../Validations/RegistrationValidation";
+import { RegistrationValidation } from "../validations/RegistrationValidation";
 import { useNavigate, Link, Navigate } from 'react-router-dom';
-import { register, resetStatus } from '../Features/UserSlice';
+import { register, resetStatus } from '../features/UserSlice';
+import BrandMark from './BrandMark';
+import { homePathForRole } from '../utils/eventFormat';
 import '../Registration.css';
 
 
-const majors = [
-    'Computer Science',
-    'Information Technology',
-    'Software Engineering',
-    'Cybersecurity',
+const departments = [
+    'Fashion Design',
+    'IT',
     'Engineering',
-    'Business Studies',
+    'Pharmacy',
+    'Photography',
+    'Business',
+    'Applied Science',
 ];
-
-const CalendarIcon = () => (
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-        strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        <rect x="3" y="4" width="18" height="18" rx="2" />
-        <line x1="16" y1="2" x2="16" y2="6" />
-        <line x1="8" y1="2" x2="8" y2="6" />
-        <line x1="3" y1="10" x2="21" y2="10" />
-    </svg>
-);
 
 const Registration = () => {
     const { user, isLoading, isError, message } = useSelector((state) => state.user);
@@ -45,7 +38,7 @@ const Registration = () => {
         }
     };
 
-    if (user) return <Navigate to="/" replace />;
+    if (user) return <Navigate to={homePathForRole(user.role)} replace />;
 
     return (
         <div className="reg-page">
@@ -53,7 +46,7 @@ const Registration = () => {
             {/* ===== Left pink panel ===== */}
             <div className="reg-left">
                 <div className="reg-logo">
-                    <span className="reg-logo-icon"><CalendarIcon /></span>
+                    <span className="reg-logo-icon"><BrandMark /></span>
                     campusConnect
                 </div>
 
@@ -89,7 +82,7 @@ const Registration = () => {
                             email: '',
                             password: '',
                             dob: '',
-                            major: 'Computer Science',
+                            department: 'Fashion Design',
                             year: '',
                         }}
                         validationSchema={RegistrationValidation}
@@ -131,13 +124,13 @@ const Registration = () => {
                             </div>
 
                             <div className="reg-field">
-                                <label htmlFor="major">Major</label>
-                                <Field id="major" name="major" as="select">
-                                    {majors.map((m) => (
-                                        <option key={m} value={m}>{m}</option>
+                                <label htmlFor="department">Department</label>
+                                <Field id="department" name="department" as="select">
+                                    {departments.map((d) => (
+                                        <option key={d} value={d}>{d}</option>
                                     ))}
                                 </Field>
-                                <ErrorMessage name="major" component="p" className="reg-error" />
+                                <ErrorMessage name="department" component="p" className="reg-error" />
                             </div>
 
                             <div className="reg-field">

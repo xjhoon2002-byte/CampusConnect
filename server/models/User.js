@@ -14,7 +14,7 @@ const userSchema = new mongoose.Schema(
     // Student-only fields. Admin accounts do not have these.
     studentId: { type: String, trim: true, unique: true, sparse: true, required: isStudent },
     dob: { type: Date, required: isStudent },
-    major: { type: String, trim: true, required: isStudent },
+    department: { type: String, trim: true, required: isStudent },
     year: { type: Number, min: 1, max: 4, required: isStudent },
   },
   { timestamps: true }

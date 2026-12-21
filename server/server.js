@@ -2,7 +2,14 @@ import 'dotenv/config';
 import express from 'express';
 import mongoose from 'mongoose';
 import authRoutes from './routes/auth.js';
+import eventRoutes from './routes/events.js';
+import adminEventRoutes from './routes/adminEvents.js';
+import registrationRoutes from './routes/registrations.js';
+import clubRoutes from './routes/clubs.js';
 import User from './models/User.js';
+import Event from './models/Event.js';
+import Club from './models/Club.js';
+import Registration from './models/Registration.js';
 
 const PORT = process.env.PORT || 5050;
 const MONGO_URI = process.env.MONGO_URI || 'mongodb://127.0.0.1:27017/campusconnect';
@@ -12,6 +19,10 @@ app.use(express.json());
 
 app.get('/api/health', (req, res) => res.json({ status: 'ok' }));
 app.use('/api/auth', authRoutes);
+app.use('/api/events', eventRoutes);
+app.use('/api/admin/events', adminEventRoutes);
+app.use('/api/registrations', registrationRoutes);
+app.use('/api/clubs', clubRoutes);
 
 app.use('/api', (req, res) => res.status(404).json({ message: 'Route not found' }));
 
@@ -27,7 +38,8 @@ app.use((error, req, res, next) => {
 try {
   await mongoose.connect(MONGO_URI, { serverSelectionTimeoutMS: 5000 });
   console.log(`Connected to MongoDB at ${MONGO_URI}`);
-  await User.init(); // Makes sure the unique email and student ID rules are in place.
+  // Makes sure the unique and lookup indexes are in place.
+  await Promise.all([User.init(), Event.init(), Club.init(), Registration.init()]);
   app.listen(PORT, () => console.log(`API running on http://localhost:${PORT}`));
 } catch (error) {
   console.error(`Could not connect to MongoDB at ${MONGO_URI}`);
